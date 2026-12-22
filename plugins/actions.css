@@ -1,0 +1,34 @@
+/* Product actions stay outside the listening and performance controls. */
+.product-bar,.session {
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.product-bar {position:relative;z-index:1;margin-top:22px}
+.product-bar .back {margin:0;line-height:1.3}
+.product-bar .back svg {flex:none}
+.session {padding:36px 0;border-top:1px solid var(--line)}
+.session h2 {
+  margin:0;font:700 clamp(23px,2vw,29px)/1.19 Inter,Arial,sans-serif;
+  letter-spacing:-.045em;text-wrap:balance;
+}
+.session p {color:var(--muted);font-size:16px;margin:7px 0 0;line-height:1.45}
+.product-bar > .tps-availability {
+  margin-inline-start: auto;
+  color: var(--accent, #eee5fc);
+  font: inherit;
+  font-size: .9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: end;
+  text-wrap: balance;
+}
+
+.product-bar {min-height:44px}
+.product-bar > .tps-availability {white-space:nowrap}
+@media(max-width:760px){
+  .product-bar {margin-top:13px;gap:10px}
+  .product-bar .back {gap:7px;font-size:13px}
+  .product-bar > .tps-availability {font-size:14px}
+  .session {padding:30px 0}
+  .session h2 {font-size:clamp(22px,6vw,26px)}
+  .session p {font-size:15px}
+}

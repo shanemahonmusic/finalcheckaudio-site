@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 164 60">
+  <title>Have a go</title>
+  <g fill="none" stroke="#fff5e5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(3 13) rotate(-6 60 16) skewX(-10)" stroke-width="3.6">
+      <path d="M9 0Q5 14 5 25M24 -2Q20 11 19 24M3 15L25 10"/>
+      <path d="M38 13C37 4 24 16 27 22Q30 26 39 10Q36 26 42 21M45 10Q45 16 48 23L58 7"/>
+      <path d="M60 17C76 13 65 3 60 13S63 27 73 17"/>
+      <path d="M94 12C92 4 79 17 82 22Q85 26 95 9Q91 26 98 20"/>
+      <path d="M119 11C117 4 104 16 107 21Q110 25 120 9C117 42 100 42 103 33Q105 28 121 24"/>
+      <path d="M132 10C126 8 121 24 129 22C138 20 138 6 130 11"/>
+    </g>
+    <path stroke-width="1.4" d="M7 20L4 44M24 16L18 41M46 26L50 39M89 37L95 21"/>
+    <path stroke-width="3" d="M139 22Q160 18 156 35Q153 47 131 52M139 42L129 52Q137 53 144 57"/>
+    <path stroke-width="1.2" d="M156 29Q160 42 133 52L140 45"/>
+  </g>
+</svg>

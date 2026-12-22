@@ -1,0 +1,80 @@
+/* Static frame behind the page content. Keep the original side margins. */
+body > .fca-snow-2026 {
+  position: fixed;
+  inset: var(--fca-snow-top, 77px) 0 0;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+  z-index: -1;
+  contain: strict;
+}
+.company > .fca-snow-2026 { z-index: 0 }
+.company:has(> .fca-snow-2026) :is(main .container, .footer-inner) { isolation: isolate }
+/* Turn the same sheet of crystals on its side. Fade towards the content
+   and at the corners, where the vertical strips already supply snow. */
+.fca-snow-2026 > span {
+  position: absolute;
+  inset: 0 0 auto;
+  --snow-depth: clamp(36px, 6vh, 58px);
+  height: var(--snow-depth);
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.fca-snow-2026 > .snow-bottom {
+  inset: auto 0 0;
+  transform: scaleY(-1);
+}
+.fca-snow-2026 > span::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 84px;
+  height: 100vw;
+  transform-origin: left top;
+  transform: rotate(-90deg) scaleX(-1);
+  background: url("./crystals.svg") left -98px / 84px auto repeat-y;
+  mask-image: linear-gradient(to right, #000 7px, transparent var(--snow-depth));
+}
+.fca-snow-2026 > .snow-bottom::before { background-position: left -405px }
+body > .fca-snow-2026::before,
+body > .fca-snow-2026::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--fca-snow-width, clamp(10px, calc(50% - 606px), 106px));
+  background: url("./crystals.svg") left top / 106px 780px repeat-y;
+  -webkit-mask-image: linear-gradient(to right, #000 20%, transparent);
+  mask-image: linear-gradient(to right, #000 20%, transparent);
+}
+body > .fca-snow-2026::after {
+  inset: 0 0 0 auto;
+  background-position: left -345px;
+  transform: scaleX(-1);
+}
+@media (max-width: 1260px) {
+  body > .fca-snow-2026::before, body > .fca-snow-2026::after {
+    background-size: 65px 478px;
+    opacity: .78;
+  }
+}
+@media (max-width: 350px), (max-height: 360px), print, (forced-colors: active) {
+  body > .fca-snow-2026 { display: none }
+}
+html[data-fca-no-snow] body > .fca-snow-2026, body:has(dialog[open]) > .fca-snow-2026 {
+  display: none
+}
+/* The signed review uses several different content widths. */
+@media (max-width: 740px) {
+  body > .fca-snow-2026 { display: none }
+}
+body:has(.menu-toggle[aria-expanded=true], [aria-modal=true]:not([hidden]):not(dialog)) > .fca-snow-2026,
+html:has(:fullscreen) body > .fca-snow-2026 { display: none }
+/* Keep the denser top row away from the product navigation and controls. */
+.series[data-product] .fca-snow-2026 > .snow-top {
+  mask-image: linear-gradient(to right, transparent 24%, #000 34%, #000 62%, transparent 73%);
+}
+.series[data-product] .fca-snow-2026 > .snow-bottom {
+  --snow-depth: 32px;
+  opacity: .66;
+}

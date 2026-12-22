@@ -1,948 +1,139 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-  <title>Final Check Audio - Know When Your Track Is Ready</title>
-
-  <meta name="description" content="Import your premaster or master, get a clear result, and know what to fix before you send it out." />
-
-  <!-- Preload hero screenshots -->
-<link rel="preload" as="image" href="/assets/PREMASTER%20PASS.webp">
-<link rel="preload" as="image" href="/assets/PREMASTER%20CAUTION.webp">
-<link rel="preload" as="image" href="/assets/PREMASTER%20FAIL.webp">
-
-  <!-- Styles -->
-  <link rel="stylesheet" href="/styles.css?v=4">
-
-  <!-- Small page-specific polish -->
-  <style>
-    .hero-copy-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .hero-audience {
-      margin: -2px 0 0;
-      font-size: 0.98rem;
-      line-height: 1.55;
-      color: rgba(255,255,255,0.72);
-    }
-
-    .hero-price {
-      margin: 4px 0 0;
-      font-size: 1rem;
-      line-height: 1.45;
-      color: rgba(255,255,255,0.9);
-      font-weight: 600;
-    }
-
-    .hero-micro {
-      margin-top: 10px;
-      font-size: 0.92rem;
-      line-height: 1.55;
-      color: rgba(255,255,255,0.62);
-    }
-
-    .hero-micro strong {
-      color: rgba(255,255,255,0.84);
-      font-weight: 600;
-    }
-
-    .section-intro {
-      max-width: 760px;
-      margin: 0 0 18px;
-      color: rgba(255,255,255,0.72);
-      line-height: 1.65;
-    }
-
-    .cta-row {
-      margin-top: 6px;
-    }
-
-    .fineprint {
-      margin-top: 14px;
-    }
-
-    @media (max-width: 860px) {
-      .hero-audience,
-      .hero-price,
-      .hero-micro {
-        font-size: 0.95rem;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Final Check Audio | Creative plug-ins and mix analysis</title>
+  <meta name="description" content="Creative plug-ins and mix analysis software by mastering engineer Shane Mahon. Explore The Play Series and MVP Final Check.">
+  <link rel="canonical" href="https://finalcheckaudio.com/">
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <meta property="og:title" content="Final Check Audio | Creative plug-ins and mix analysis">
+  <meta property="og:description" content="Creative plug-ins and mix analysis software by mastering engineer Shane Mahon. Explore The Play Series and MVP Final Check.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://finalcheckaudio.com/">
+  <meta property="og:image" content="https://finalcheckaudio.com/assets/share-home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://finalcheckaudio.com/assets/share-home.jpg">
+  <link rel="preload" href="/assets/Inter-Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="stylesheet" href="/studio.css">
+  <link rel="stylesheet" href="/company.css">
+  <script>
+    // Old product bookmarks still point to their matching section of the full sales page.
+    function followAppBookmark() {
+      if (['#features', '#report', '#edu', '#faq'].includes(location.hash)) {
+        location.replace('/final-check/' + location.search + location.hash);
       }
     }
-  
-.trial-box {
-  padding: 22px 24px;
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 20px;
-  background: linear-gradient(180deg, rgba(130, 55, 255, 0.16), rgba(255,255,255,0.03));
-  box-shadow: 0 10px 30px rgba(0,0,0,0.16);
-  width: 100%;
-}
-
-.trial-box-title {
-  margin: 0 0 8px;
-  font-size: 1.02rem;
-  font-weight: 600;
-  color: rgba(255,255,255,0.96);
-}
-
-.trial-box-text {
-  margin: 0;
-  line-height: 1.65;
-  color: rgba(255,255,255,0.74);
-}
-
-.trial-box-actions {
-  margin-top: 16px;
-}
-  </style>
-
-  <!-- Favicon -->
-  <link rel="icon" href="/assets/favicon.png" type="image/png">
-  <link rel="shortcut icon" href="/assets/favicon.png">
-
-  <!-- Open Graph -->
-<meta property="og:title" content="Final Check Audio - Know When Your Track Is Ready">
-<meta property="og:description" content="Import your premaster or master, get a clear result, and know what to fix before you send it out.">
-<meta property="og:image" content="https://finalcheckaudio.com/assets/social-preview.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://finalcheckaudio.com/">
-<link rel="canonical" href="https://finalcheckaudio.com/">
-
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://finalcheckaudio.com/assets/social-preview.jpg">
+    followAppBookmark();
+    window.addEventListener('hashchange', followAppBookmark);
+  </script>
+  <script defer src="/plugins/media.js"></script>
+  <script defer src="/studio.js"></script>
+<link rel="stylesheet" href="/seasonal/fca-snow.css">
+  <script defer src="/seasonal/fca-snow.js"></script>
 </head>
-
-<body>
-  <div class="bg" aria-hidden="true">
-    <div class="bg-grid"></div>
-    <div class="bg-glow"></div>
-  </div>
-
+<body id="top" class="studio company">
+  <a href="#main" class="skip">Skip to content</a>
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="/" aria-label="Final Check Audio home">
-        <img src="/assets/logo.png" alt="Final Check Audio logo" class="brand-mark">
-        <div class="brand-text">
-          <div class="brand-name">Final Check Audio</div>
-          <div class="brand-sub">MVP Final Check</div>
-        </div>
+        <img src="/assets/logo.png" alt="" class="brand-mark" width="40" height="40">
+        <span class="brand-name">Final Check Audio</span>
       </a>
-
       <nav class="nav" aria-label="Primary">
-        <a href="#features">Features</a>
-        <a href="#edu">Education</a>
-        <a href="#faq">FAQ</a>
+        <a class="app-link" href="/desktop/">Desktop app</a>
+        <a class="plugins-link" href="/plugins/">Plug-ins</a>
+        <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="more-links" hidden>
+          <svg width="23" height="18" viewBox="0 0 23 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 5h21M1 13h21"/></svg>
+        </button>
+        <div id="more-links">
+          <a class="compact-app" href="/desktop/">Desktop app</a>
+          <a href="#education">Education</a>
+          <a href="#questions">FAQ</a>
+          <a href="mailto:support@finalcheckaudio.com">Support</a>
+          <a class="licence-link" href="/retrieve">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 10a6 6 0 1 1 4 4l-3 3H8v3H3v-3z"/><circle cx="17" cy="7" r="1"/></svg>Retrieve Licence
+          </a>
+        </div>
       </nav>
     </div>
   </header>
-
-  <!-- HERO -->
-  <main class="container hero" id="top">
-    <section class="hero-left">
-      <p class="pill">
-        Standalone Desktop App
-        <span class="pill-sep">•</span>
-
-        <span class="os">
-          <svg class="os-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path fill="currentColor" d="M16.7 12.6c0-2 1.6-3 1.7-3.1-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.8-3.1.8-.7 0-1.6-.8-2.7-.8-1.4 0-2.7.8-3.4 2-1.5 2.6-.4 6.4 1 8.5.7 1 1.5 2 2.6 2 .9 0 1.3-.6 2.5-.6 1.2 0 1.5.6 2.5.6 1.1 0 1.8-1 2.5-2 1-1.4 1.4-2.8 1.4-2.9-.1 0-2-.8-2-2.9zM14.6 5.9c.6-.7 1-1.7.9-2.7-.9.1-2 .6-2.6 1.3-.6.7-1 1.7-.9 2.7 1 0 2-.6 2.6-1.3z"/>
-          </svg>
-          Mac
-        </span>
-
-        <span class="pill-sep">•</span>
-
-        <span class="os">
-          <svg class="os-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path fill="currentColor" d="M3 4.5l8.5-1.2v8.2H3V4.5zm9.5-1.4L21 2v9.5h-8.5V3.1zM3 12.5h8.5v8.2L3 19.5v-7zm9.5 0H21V22l-8.5-1.2v-8.3z"/>
-          </svg>
-          Windows
-        </span>
-      </p>
-
-      <div class="hero-copy-stack">
-  <h1>Know When Your Track Is Ready.</h1>
-
-  <p class="lead" style="margin-top: 0; color: rgba(255,255,255,0.82); font-weight: 400; line-height: 1.6;">
-    Import your premaster or master and get a clear result before you send it out. Used by producers, record labels, mastering engineers and audio professionals.
-  </p>
-
-  <p class="lead" style="margin-top: 22px; line-height: 1.6;">
-    Get your result. Fix what matters.
-    <br>
-    <strong>Deliver with confidence.</strong>
-  </p>
-</div>
-
-      <div class="cta-row hero-cta-inline">
-  <a class="btn primary hero-buy-btn" href="https://buy.stripe.com/6oUdR92bt4HvdS0ddOeIw02">Buy Here</a>
-</div>
-
-      <div class="fineprint">
-        <span>Not a DAW Plugin.</span>
-        <span>No Subscription · One Time Purchase.</span>
+  <main id="main" tabindex="-1">
+    <div class="cover">
+      <div class="container">
+        <div class="company-intro">
+          <h1>From the first sound<br> to the <span>Final Check</span></h1>
+          <p>Creative plug-ins and mix analysis software<br> by mastering engineer <img class="artist-mark" src="/assets/Shane-Mahon-White.svg" width="2091" height="451" alt="Shane Mahon"></p>
+          <nav class="shortcuts" aria-label="Explore products">
+            <a href="/plugins/">The Play Series <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+            <a href="/final-check/">MVP Final Check <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          </nav>
+        </div>
+        <div class="ranges">
+          <a class="range range-play" href="/plugins/" aria-labelledby="play-heading play-link">
+            <h2 id="play-heading">The Play Series</h2>
+            <p>Put grit on your keys, throw a vocal into the next bar and build a beat from your own kit.</p>
+            <span class="company-link" id="play-link">See the collection <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+            <div class="range-art range-editors" aria-hidden="true">
+              <img data-editor="texture" width="1080" height="800" alt="">
+              <img data-editor="groove" width="1240" height="930" alt="">
+              <img data-editor="afterparty" width="1120" height="760" alt="">
+            </div>
+          </a>
+          <a class="range range-app" href="/final-check/" aria-labelledby="app-heading app-cta">
+            <h2 id="app-heading">MVP Final Check</h2>
+            <p>Check a mix or master before you send it out.<br> See what needs attention first.</p>
+            <span class="company-link" id="app-cta">Explore the desktop app <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+            <div class="range-art range-verdicts" aria-hidden="true">
+              <img src="/assets/PREMASTER%20FAIL.webp" width="3240" height="2358" alt="">
+              <img src="/assets/PREMASTER%20CAUTION.webp" width="3240" height="2358" alt="">
+              <img src="/assets/PREMASTER%20PASS.webp" width="3240" height="2358" alt="">
+            </div>
+          </a>
+        </div>
       </div>
-    </section>
-
-    <section class="hero-right" aria-hidden="true">
-      <div class="heroShots">
-        <img
-  class="shot shotBack"
-  src="/assets/PREMASTER%20FAIL.webp"
-  width="720"
-  height="420"
-  alt=""
-  loading="eager"
-  decoding="async"
-/>
-
-<img
-  class="shot shotMid"
-  src="/assets/PREMASTER%20CAUTION.webp"
-  width="720"
-  height="420"
-  alt=""
-  loading="eager"
-  decoding="async"
-/>
-
-<img
-  class="shot shotFront"
-  src="/assets/PREMASTER%20PASS.webp"
-  width="720"
-  height="420"
-  alt=""
-  loading="eager"
-  decoding="async"
-  fetchpriority="high"
-/>
-      </div>
-    </section>
+    </div>
+    <div class="container company-help">
+      <section id="education">
+        <h2>Education</h2>
+        <p>Studying or teaching music production? We offer education pricing on MVP Final Check for students and educators.</p>
+        <a class="company-link" href="mailto:support@finalcheckaudio.com?subject=Final%20Check%20education%20pricing">Ask about education pricing <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M5 19 19 5m-13 0h13v13"/></svg></a>
+      </section>
+      <section id="questions">
+        <h2>Common questions</h2>
+        <details>
+          <summary>What do I need to check a finished mix?</summary>
+          <p><a href="/final-check/">MVP Final Check</a> runs on its own. Export your premaster or master from your DAW and open the file in the app.</p>
+        </details>
+        <details>
+          <summary>Which plug-ins work inside my DAW?</summary>
+          <p><a href="/plugins/texture/">TEXTURE</a> adds colour, <a href="/plugins/afterparty/">AFTERPARTY</a> creates echoes and <a href="/plugins/groove/">GROOVE</a> builds drum patterns from your one-shots. Each runs inside a compatible music production host.</p>
+        </details>
+        <details>
+          <summary>Can I use my own sounds?</summary>
+          <p>In your DAW, use TEXTURE and AFTERPARTY on audio you already have. Load WAV or standard PCM AIFF one-shots into GROOVE.</p>
+        </details>
+        <details>
+          <summary>Where can I get help with my licence?</summary>
+          <p>For Final Check, use <a href="/retrieve">Retrieve Licence</a>. For a Play Series question, <a href="mailto:support@finalcheckaudio.com">contact support</a> with the name of the plug-in.</p>
+        </details>
+      </section>
+    </div>
   </main>
-
-  <!-- FEATURES -->
-  <section id="features" class="container section">
-    <h2>What it does</h2>
-
-    <div class="cards">
-      <article class="card">
-        <div class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path d="M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18Z" stroke="currentColor" stroke-width="1.6" opacity=".9"/>
-            <path d="M12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z" stroke="currentColor" stroke-width="1.6" opacity=".9"/>
-            <path d="M12 12h0" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <h3>Stop second guessing</h3>
-        <p>Clear PASS / CAUTION / FAIL results so you know whether to send it out, hold it back, or make changes first.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path d="M4 7h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M18 7h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
-            <path d="M4 12h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M14 12h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
-            <path d="M4 17h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M14 7v0" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
-            <path d="M10 12v0" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
-            <path d="M18 17v0" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <h3>Know exactly what to fix next</h3>
-        <p>3 reasons and 3 fix-first actions focused on the moves that matter most before delivery.</p>
-      </article>
-
-           <article class="card">
-        <div class="card-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6l7-3Z" stroke="currentColor" stroke-width="1.6" opacity=".9"/>
-            <path d="M8.5 12.2l2.2 2.2 4.8-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <h3>Built on established audio standards</h3>
-        <p>Integrated LUFS, loudness range, true peak and additional signal checks are measured using widely adopted audio standards.</p>
-      </article>
-    </div>
-  </section>
-
-<section class="video-section">
-  <h2>See exactly how your track is evaluated</h2>
-  <p>Drop your track in. Get a clear verdict, understand what’s holding it back, and fix what matters before delivery.</p>
-
-  <div class="video-wrap">
-    <video 
-      class="demo-video"
-      autoplay
-      muted
-      controls
-      playsinline
-      preload="metadata">
-
-      <source src="https://pub-c1a49597857942a3b967d0bba4dc6bca.r2.dev/MVPLANDSCAPE%20copy.mp4" type="video/mp4">
-    </video>
-  </div>
-</section>
-
-  <!-- PDF REPORT PREVIEW -->
-  <section class="container report-preview" id="report">
-    <div class="container">
-      <div class="report-wrap">
-        <div class="report-grid">
-          <div class="report-copy">
-            <h2>PDF report (optional export)</h2>
-            <p class="section-sub">
-              Share your result with confidence. Export a clean PDF with your PASS / CAUTION / FAIL outcome, key release metrics, and fix-first actions, ready for clients, labels, educators or collaborators.
-            </p>
-
-            <div class="report-points">
-              <div class="point">Clear result summary (PASS / CAUTION / FAIL)</div>
-              <div class="point">Key release metrics: LUFS, LRA, True Peak</div>
-              <div class="point">3 reasons + 3 fix-first actions</div>
-            </div>
-          </div>
-
-          <div class="report-shots" aria-label="PDF report preview">
-            <img
-              class="pdfShot pdfBack"
-              src="/assets/CAUTION%20PDF.png"
-              alt=""
-              loading="lazy"
-              aria-hidden="true"
-            />
-
-            <img
-              class="pdfShot pdfFront"
-              src="/assets/PASS%20PDF.png"
-              alt="Audio QC PDF report preview"
-              loading="lazy"
-              data-lightbox
-            />
-          </div>
-        </div>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="y"></span> Final Check Audio Ltd</span>
+      <div class="footer-links">
+        <a href="mailto:support@finalcheckaudio.com">Support</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="#top">Back to top ↑</a>
       </div>
     </div>
-  </section>
-
-<section class="carousel-section">
-  <h2>See this real case.</h2>
-  <p>Save yourself time. Fix what matters before you send.</p>
-
-  <div class="carousel">
-    <button class="carousel-btn prev" aria-label="Previous slide" type="button">‹</button>
-
-    <div class="carousel-window">
-      <div class="carousel-track" id="carouselTrack">
-        
-        <div class="carousel-item">
-          <button class="carousel-click" type="button" data-lightbox-trigger="case-study" data-lightbox-index="0" aria-label="Open real case 1">
-            <img src="/assets/w1.webp" class="carousel-slide" alt="Real case 1" loading="eager" decoding="async" data-lightbox="case-study">
-          </button>
-        </div>
-
-        <div class="carousel-item">
-          <button class="carousel-click" type="button" data-lightbox-trigger="case-study" data-lightbox-index="1" aria-label="Open real case 2">
-            <img src="/assets/w2.webp" class="carousel-slide" alt="Real case 2" loading="lazy" decoding="async" data-lightbox="case-study">
-          </button>
-        </div>
-
-        <div class="carousel-item">
-          <button class="carousel-click" type="button" data-lightbox-trigger="case-study" data-lightbox-index="2" aria-label="Open real case 3">
-            <img src="/assets/w3.webp" class="carousel-slide" alt="Real case 3" loading="lazy" decoding="async" data-lightbox="case-study">
-          </button>
-        </div>
-
-      </div>
-    </div>
-
-    <button class="carousel-btn next" aria-label="Next slide" type="button">›</button>
-  </div>
-</section>
-  
-  <!-- SCREENSHOTS -->
-  <section class="container section screenshots">
-    <h2>Mix Check verdicts</h2>
-    <p class="section-sub">See exactly how your premaster reads before you send it out.</p>
-
-    <div class="shot-grid">
-      <div class="shot-card">
-        <img src="/assets/PREMASTER%20PASS.webp" alt="Premaster PASS verdict" loading="lazy" decoding="async" data-lightbox>
-        <span>PASS</span>
-      </div>
-
-      <div class="shot-card">
-        <img src="/assets/PREMASTER%20CAUTION.webp" alt="Premaster CAUTION verdict" loading="lazy" decoding="async" data-lightbox>
-        <span>CAUTION</span>
-      </div>
-
-      <div class="shot-card">
-        <img src="/assets/PREMASTER%20FAIL.webp" alt="Premaster FAIL verdict" loading="lazy" decoding="async" data-lightbox>
-        <span>FAIL</span>
-      </div>
-    </div>
-
-    <h2 style="margin-top:60px;">Master Check verdicts</h2>
-    <p class="section-sub">See how your master translates before release or final delivery.</p>
-
-    <div class="shot-grid">
-  <div class="shot-card">
-    <img src="/assets/MASTER%20PASS.webp" alt="Master PASS verdict" loading="lazy" decoding="async" data-lightbox>
-    <span>PASS</span>
-  </div>
-
-  <div class="shot-card">
-    <img src="/assets/MASTER%20CAUTION.webp" alt="Master CAUTION verdict" loading="lazy" decoding="async" data-lightbox>
-    <span>CAUTION</span>
-  </div>
-
-  <div class="shot-card">
-    <img src="/assets/MASTER%20FAIL.webp" alt="Master FAIL verdict" loading="lazy" decoding="async" data-lightbox>
-    <span>FAIL</span>
-  </div>
-</div>
-  </section>
-
-<!-- TESTIMONIALS -->
-<section class="container section testimonials-section">
-  <div class="testimonials-inner">
-    <div class="testimonials-copy">
-      <h2>See what people are saying</h2>
-      <p class="section-sub">
-        Feedback from users of MVP Final Check.
-      </p>
-    </div>
-
-    <div class="testimonial-carousel" id="testimonialCarousel">
-      <button class="testimonial-carousel-btn testimonial-prev" type="button" aria-label="Previous testimonial">‹</button>
-
-      <div class="testimonial-carousel-window">
-        <div class="testimonial-carousel-track" id="testimonialTrack">
-
-          <div class="testimonial-slide">
-            <div class="testimonial-video-card">
-              <video class="testimonial-video" controls playsinline preload="metadata">
-                <source src="https://pub-c1a49597857942a3b967d0bba4dc6bca.r2.dev/website%20tesimonials.mp4" type="video/mp4">
-              </video>
-            </div>
-          </div>
-
-          <div class="testimonial-slide">
-            <div class="testimonial-video-card">
-              <video class="testimonial-video" controls playsinline preload="metadata">
-                <source src="https://pub-c1a49597857942a3b967d0bba4dc6bca.r2.dev/MPupdated.mp4" type="video/mp4">
-              </video>
-            </div>
-          </div>
-
-          <div class="testimonial-slide">
-            <div class="testimonial-video-card">
-              <video class="testimonial-video" controls playsinline preload="metadata">
-                <source src="https://pub-c1a49597857942a3b967d0bba4dc6bca.r2.dev/testTODDZ.mp4" type="video/mp4">
-              </video>
-            </div>
-          </div>
-
-          <div class="testimonial-slide">
-            <div class="testimonial-video-card">
-              <video class="testimonial-video" controls playsinline preload="metadata">
-                <source src="https://pub-c1a49597857942a3b967d0bba4dc6bca.r2.dev/testBURDI.mp4" type="video/mp4">
-              </video>
-            </div>
-          </div>
-
-          <div class="testimonial-slide">
-            <div class="testimonial-video-card">
-              <video class="testimonial-video" controls playsinline preload="metadata">
-                <source src="https://pub-c1a49597857942a3b967d0bba4dc6bca.r2.dev/testFLX.mp4" type="video/mp4">
-              </video>
-            </div>
-          </div>
-
-          <div class="testimonial-slide">
-            <div class="testimonial-video-card">
-              <video class="testimonial-video" controls playsinline preload="metadata">
-                <source src="https://pub-c1a49597857942a3b967d0bba4dc6bca.r2.dev/testRAYZIR.mp4" type="video/mp4">
-              </video>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <button class="testimonial-carousel-btn testimonial-next" type="button" aria-label="Next testimonial">›</button>
-    </div>
-
-    <div class="testimonial-dots" id="testimonialDots" aria-label="Testimonial carousel navigation"></div>
-  </div>
-</section>
-
-  <!-- MEASUREMENT STANDARDS -->
-  <section class="container section split standards">
-    <div>
-      <div class="section-kicker">Technical</div>
-      <h2>Built on real mastering standards</h2>
-
-      <p class="section-sub standards-sub">
-        Final Check combines established loudness and true peak standards with additional signal integrity checks used in professional delivery workflows.
-      </p>
-    </div>
-
-    <div class="standards-box">
-      <p>
-        Integrated loudness (LUFS) and loudness range (LRA) follow the
-        <strong>EBU R128 / ITU-R BS.1770-4</strong> loudness model.
-      </p>
-
-      <p>
-        True peak levels are measured using
-        <strong>oversampled inter-sample peak detection</strong>,
-        allowing the system to identify peaks that may occur between
-        digital samples during playback.
-      </p>
-
-      <p>
-        All analysis runs <strong>locally on your computer</strong>.
-        Audio files are never uploaded, stored, or transmitted.
-      </p>
-    </div>
-  </section>
-
-  <!-- EDUCATION -->
-  <section id="edu" class="container section split">
-    <div>
-      <h2>Student & education pricing</h2>
-      <p class="lead">
-        Discounted access is available for students and educators studying Audio Production, Sound Engineering, or related courses.
-      </p>
-
-      <p class="lead">
-        We support universities, colleges, and independent learning programs. Get in touch and we’ll help you access the student rate.
-      </p>
-      <p class="muted"></p>
-    </div>
-
-    <div class="edu-box">
-      <div class="edu-title">Are you a student?</div>
-
-      <div class="edu-text">
-        We offer discounted access for students and educators. Send us a quick message and we’ll help you get set up.
-      </div>
-
-      <a class="btn small ghost" href="mailto:support@finalcheckaudio.com">Get in touch</a>
-    </div>
-  </section>
-
-<section class="container section split">
-  <div>
-    <h2>Want to try it first?</h2>
-    <p class="lead">
-      If you're unsure, we can arrange a limited trial so you can test the app properly before purchasing.
-    </p>
-  </div>
-
-  <div class="trial-box">
-    <div class="trial-box-title">Try it first</div>
-
-    <div class="trial-box-text">
-  Includes <strong>3 full checks</strong> so you can see exactly how your track reads before committing.
-  <br><br>
-  Send us a quick email and we’ll reply with your trial key and download instructions.
-</div>
-
-    <div class="trial-box-actions">
-      <a class="btn small ghost" href="mailto:support@finalcheckaudio.com?subject=Trial%20request%20-%20MVP%20Final%20Check">
-        Get in touch
-      </a>
-    </div>
-  </div>
-</section>
-  
-<!-- FAQ -->
-<section id="faq" class="container section">
-  <h2>FAQ</h2>
-
-  <div class="faq">
-
-<details>
-  <summary>What operating systems are supported?</summary>
-  <p>
-    Available for macOS and Windows.
-    <br><br>
-    <strong>macOS:</strong><br>
-    macOS 13.7.8 and later. Tested on Intel and Apple Silicon (M1/M2/M3).
-    <br><br>
-    <strong>Windows:</strong><br>
-    Available in both 32-bit and 64-bit versions.
-    <br><br>
-    Most users should download the <strong>64-bit version</strong> (standard on modern systems).  
-    The 32-bit version is only for older Windows computers.
-    <br><br>
-    If you're unsure, choose 64-bit as it's correct for nearly all users.  
-    If you download the wrong version, you can re-download the correct one using the link in your purchase email.
-    <br><br>
-    On some systems, Windows may display a security prompt the first time you open the app. This is normal for new software and you can proceed to run it.
-  </p>
-</details>
-
-    <details>
-     <summary>Does MVP Final Check judge creative quality or whether a track sounds “good”?</summary>
-     <p>No. MVP Final Check assesses technical readiness only. It does not judge creative quality, taste, songwriting, arrangement, or artistic value. It helps you decide whether a premaster or master is technically ready to send out and highlights areas to review if it isn’t.</p>
-    </details>
-    
-    <details>
-      <summary>Is this a plugin?</summary>
-      <p>No. It’s a standalone desktop app, not a VST, AU, or AAX plugin. Export your audio from your DAW and run the check inside the app.</p>
-    </details>
-
-<details>
-  <summary>What does this actually tell me?</summary>
-
-  <p>
-    It tells you whether your premaster or master is ready for release or delivery, based on real world playback standards used in clubs, DJ environments, and label submissions.
-  </p>
-
-  <p>
-    Final Check evaluates loudness (LUFS), dynamic range (LRA), true peak, and additional signal behaviour to determine whether your track will translate consistently across playback systems.
-  </p>
-
-  <p>
-   Designed for digital delivery and club playback. Vinyl mastering follows different physical constraints and should be handled separately.
-  </p>
-
-  <p>
-    This is not a streaming optimizer. Streaming platforms may adjust playback level, but they do not improve weak or unbalanced masters.
-  </p>
-
-  <p>
-    If your track isn’t ready, it shows you exactly what to fix first.
-  </p>
-</details>
-
-    <details>
-      <summary>What do PASS / CAUTION / FAIL actually mean?</summary>
-      <p>PASS means your file is in a healthy range for the selected check. CAUTION means there are issues worth reviewing before delivery. FAIL means it likely needs changes before you send it to DJs, labels, or a mastering engineer.</p>
-    </details>
-
-    <details>
-      <summary>Is this a replacement for a mastering engineer?</summary>
-      <p>No. Final Check is a decision tool, not a mastering service. It helps you verify whether a premaster or master is ready before sending it out, so you can deliver with confidence.</p>
-    </details>
-
-    <details>
-      <summary>Does it require an internet connection?</summary>
-      <p>No. The app runs locally on your computer. Internet is only required once during licence activation.</p>
-    </details>
-
-    <details>
-      <summary>How do I receive access after purchase?</summary>
-      <p>After purchase, you’ll receive your licence key and download instructions by email. Enter the key in the app to activate your copy.</p>
-    </details>
-
-    <details>
-      <summary>What file types can I analyse?</summary>
-      <p>The app supports common production formats such as WAV and AIFF exported from your DAW.</p>
-    </details>
-
-    <details>
-      <summary>Can I install it on multiple machines?</summary>
-      <p>Each licence allows activation on a limited number of devices. If you change computers, contact support and we’ll help with activation management.</p>
-    </details>
-
-    <details>
-      <summary>Who is this for?</summary>
-      <p>Final Check is built for Producers, Mastering Engineers, Record Labels, Artist Managers, Audio Professionals, Music Students and Educators who want a fast confidence check before release or delivery.</p>
-    </details>
-
-    <details>
-      <summary>Do you offer student pricing?</summary>
-      <p>Yes. We offer education pricing for students and educators studying Audio Production, Sound Engineering, or related subjects. Get in touch and we’ll help you access the student rate.</p>
-    </details>
-
-  </div>
-
-    <div class="faq-cta">
-    <p>Still have questions?</p>
-    <a class="btn ghost" href="mailto:support@finalcheckaudio.com">Get in touch</a>
-  </div>
-</section>
-
-<!-- LIGHTBOX -->
-<div id="lightbox" class="lightbox" aria-hidden="true">
-  <button class="lightbox__close" id="lightboxClose" aria-label="Close" type="button">×</button>
-  <button class="lightbox__prev" id="lightboxPrev" aria-label="Previous image" type="button">‹</button>
-  <button class="lightbox__next" id="lightboxNext" aria-label="Next image" type="button">›</button>
-  <button class="lightbox__zoom" id="lightboxZoom" aria-label="Zoom" type="button">+</button>
-  <img id="lightboxImg" class="lightbox__img" alt="">
-</div>
-
-<footer class="footer">
-  <div class="container footer-inner">
-    <div>© <span id="y"></span> Final Check Audio Ltd</div>
-
-    <div class="footer-links">
-  <a href="mailto:support@finalcheckaudio.com">Support</a>
-  <a href="/retrieve">Retrieve Licence</a>
-  <a href="/privacy">Privacy</a>
-  <a href="/terms">Terms</a>
-  <a href="#top">Back to top</a>
-</div>
-  </div>
-</footer>
-
-<div style="display:none;" aria-hidden="true">
-  <img src="/assets/w1.webp" alt="" loading="lazy" decoding="async">
-  <img src="/assets/w2.webp" alt="" loading="lazy" decoding="async">
-  <img src="/assets/w3.webp" alt="" loading="lazy" decoding="async">
-</div>
-
-<script>
-  document.getElementById("y").textContent = new Date().getFullYear();
-
-  /* LIGHTBOX */
-  (function () {
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImg = document.getElementById("lightboxImg");
-    const lightboxClose = document.getElementById("lightboxClose");
-    const lightboxPrev = document.getElementById("lightboxPrev");
-    const lightboxNext = document.getElementById("lightboxNext");
-    const zoomBtn = document.getElementById("lightboxZoom");
-    const allImages = Array.from(document.querySelectorAll("[data-lightbox]"));
-
-    let activeImages = [];
-    let currentIndex = 0;
-    let zoomed = false;
-
-    if (
-      !lightbox ||
-      !lightboxImg ||
-      !lightboxClose ||
-      !lightboxPrev ||
-      !lightboxNext ||
-      !zoomBtn ||
-      allImages.length === 0
-    ) return;
-
-    function applyZoom() {
-      if (zoomed) {
-        lightboxImg.style.transform = "scale(2)";
-        lightboxImg.style.cursor = "zoom-out";
-        zoomBtn.textContent = "−";
-      } else {
-        lightboxImg.style.transform = "scale(1)";
-        lightboxImg.style.cursor = "zoom-in";
-        zoomBtn.textContent = "+";
-        lightboxImg.style.transformOrigin = "50% 50%";
-      }
-    }
-
-    function showImage(index) {
-      currentIndex = index;
-      zoomed = false;
-      applyZoom();
-
-      lightboxImg.src = activeImages[index].currentSrc || activeImages[index].src;
-      lightboxImg.alt = activeImages[index].alt || "";
-    }
-
-    function openLightbox(groupName, indexInGroup) {
-      activeImages = Array.from(document.querySelectorAll(`[data-lightbox="${groupName}"]`));
-      if (!activeImages.length) return;
-
-      showImage(indexInGroup);
-
-      lightbox.classList.add("is-open");
-      lightbox.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeLightbox() {
-      lightbox.classList.remove("is-open");
-      lightbox.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
-      lightboxImg.removeAttribute("src");
-
-      zoomed = false;
-      applyZoom();
-    }
-
-    function showNext() {
-      if (!activeImages.length) return;
-      const nextIndex = (currentIndex + 1) % activeImages.length;
-      showImage(nextIndex);
-    }
-
-    function showPrev() {
-      if (!activeImages.length) return;
-      const prevIndex = (currentIndex - 1 + activeImages.length) % activeImages.length;
-      showImage(prevIndex);
-    }
-
-    allImages.forEach((img) => {
-      img.style.cursor = "pointer";
-
-      img.addEventListener("click", () => {
-        const groupName = img.getAttribute("data-lightbox");
-        const groupImages = Array.from(document.querySelectorAll(`[data-lightbox="${groupName}"]`));
-        const indexInGroup = groupImages.indexOf(img);
-        openLightbox(groupName, indexInGroup);
-      });
-    });
-
-    lightboxImg.addEventListener("click", () => {
-      zoomed = !zoomed;
-      applyZoom();
-    });
-
-    lightboxImg.addEventListener("mousemove", (e) => {
-      if (!zoomed) return;
-
-      const rect = lightboxImg.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top) / rect.height) * 100;
-
-      lightboxImg.style.transformOrigin = `${x}% ${y}%`;
-    });
-
-    function setOriginFromPoint(clientX, clientY) {
-      const rect = lightboxImg.getBoundingClientRect();
-      const x = ((clientX - rect.left) / rect.width) * 100;
-      const y = ((clientY - rect.top) / rect.height) * 100;
-
-      lightboxImg.style.transformOrigin = `${x}% ${y}%`;
-    }
-
-    lightboxImg.addEventListener("touchstart", (e) => {
-      if (!zoomed) return;
-      const t = e.touches[0];
-      setOriginFromPoint(t.clientX, t.clientY);
-    }, { passive: true });
-
-    lightboxImg.addEventListener("touchmove", (e) => {
-      if (!zoomed) return;
-      const t = e.touches[0];
-      setOriginFromPoint(t.clientX, t.clientY);
-    }, { passive: true });
-
-    lightboxClose.addEventListener("click", closeLightbox);
-    lightboxNext.addEventListener("click", showNext);
-    lightboxPrev.addEventListener("click", showPrev);
-
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-
-    zoomBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      zoomed = !zoomed;
-      applyZoom();
-    });
-
-    window.addEventListener("keydown", (e) => {
-      if (!lightbox.classList.contains("is-open")) return;
-
-      if (e.key === "Escape") closeLightbox();
-      if (e.key === "ArrowRight") showNext();
-      if (e.key === "ArrowLeft") showPrev();
-    });
-
-    applyZoom();
-  })();
-
-  /* CAROUSEL */
-  document.addEventListener("DOMContentLoaded", () => {
-    const track = document.getElementById("carouselTrack");
-    const slides = document.querySelectorAll(".carousel-item");
-    const nextBtn = document.querySelector(".carousel-btn.next");
-    const prevBtn = document.querySelector(".carousel-btn.prev");
-
-    if (!track || !slides.length || !nextBtn || !prevBtn) return;
-
-    let currentIndex = 0;
-
-    function updateCarousel() {
-      track.style.transform = `translateX(-${currentIndex * 100}%)`;
-    }
-
-    nextBtn.addEventListener("click", () => {
-      currentIndex = (currentIndex + 1) % slides.length;
-      updateCarousel();
-    });
-
-    prevBtn.addEventListener("click", () => {
-      currentIndex = (currentIndex - 1 + slides.length) % slides.length;
-      updateCarousel();
-    });
-
-    updateCarousel();
-  });
-
-    /* TESTIMONIAL CAROUSEL */
-  document.addEventListener("DOMContentLoaded", () => {
-    const track = document.getElementById("testimonialTrack");
-    const dotsWrap = document.getElementById("testimonialDots");
-    const slides = Array.from(document.querySelectorAll(".testimonial-slide"));
-    const prevBtn = document.querySelector(".testimonial-prev");
-    const nextBtn = document.querySelector(".testimonial-next");
-    const videos = Array.from(document.querySelectorAll(".testimonial-video"));
-
-    if (!track || !dotsWrap || !slides.length || !prevBtn || !nextBtn) return;
-
-    let currentIndex = 0;
-
-    slides.forEach((_, index) => {
-      const dot = document.createElement("button");
-      dot.className = "testimonial-dot";
-      dot.type = "button";
-      dot.setAttribute("aria-label", `Go to testimonial ${index + 1}`);
-
-      dot.addEventListener("click", () => {
-        currentIndex = index;
-        updateTestimonialCarousel();
-      });
-
-      dotsWrap.appendChild(dot);
-    });
-
-    const dots = Array.from(document.querySelectorAll(".testimonial-dot"));
-
-    function pauseAllVideos() {
-      videos.forEach((video) => {
-        video.pause();
-      });
-    }
-
-    function updateTestimonialCarousel() {
-      pauseAllVideos();
-      track.style.transform = `translateX(-${currentIndex * 100}%)`;
-
-      dots.forEach((dot, index) => {
-        dot.classList.toggle("is-active", index === currentIndex);
-      });
-    }
-
-    nextBtn.addEventListener("click", () => {
-      currentIndex = (currentIndex + 1) % slides.length;
-      updateTestimonialCarousel();
-    });
-
-    prevBtn.addEventListener("click", () => {
-      currentIndex = (currentIndex - 1 + slides.length) % slides.length;
-      updateTestimonialCarousel();
-    });
-
-    updateTestimonialCarousel();
-  });
-  
-</script>
+  </footer>
 </body>
 </html>

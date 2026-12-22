@@ -1,0 +1,235 @@
+/* Inter from the approved layout. Licence in /assets/Inter-OFL.txt. */
+@font-face {
+  font-family:Inter;src:url("/assets/Inter-Regular.woff") format("woff");
+  font-weight:400;font-display:swap;
+}
+@font-face {
+  font-family:Inter;src:url("/assets/Inter-Bold.woff") format("woff");
+  font-weight:700;font-display:swap;
+}
+
+.company {
+  --ink:#faf6f6;--muted:#c3bdcc;--accent:#cbb0ff;
+  font:16px/1.55 Inter,Arial,sans-serif;letter-spacing:-.027em;
+  color:var(--ink);background:#0a090f;min-height:100svh;display:flex;flex-direction:column;
+}
+.company main {flex:1}
+.company .container {width:min(1180px,88%)}
+.company .topbar {background:#0b0a10;border-color:#ffffff12}
+.company .brand-name {font-size:20px;letter-spacing:-.045em;font-weight:700}
+.company .brand {gap:9px}
+.company .nav>.app-link,.company .nav>.plugins-link {font-size:14px;font-weight:700;color:#e5e1eb}
+.company .nav .app-link:hover,.company .nav .plugins-link:hover {color:white}
+.company .nav a {color:#d1cad8}
+.company .footer {padding:0;background:none;border:none}
+.company .footer-inner {padding:28px 0 32px;gap:24px;border-top:1px solid var(--line);font-size:13px;color:#bab3c3}
+.company .footer-links {gap:14px 26px}
+.company h1,.company h2,.company p {margin:0}
+.company h1,.company h2 {line-height:1.04;letter-spacing:-.058em}
+.company p {color:var(--muted);text-wrap:pretty}
+.company main svg {flex:none;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.company-link {display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--accent)}
+.company-link svg {transition:transform .18s}
+a.company-link:hover,.range:hover .company-link {color:white}
+a.company-link:hover svg,.range:hover .company-link svg {transform:translateX(4px)}
+
+/* Company introduction and product ranges */
+.cover {
+  background:radial-gradient(ellipse 65% 75% at 15% 4%,#55182788,transparent 99%),
+    radial-gradient(ellipse 55% 85% at 88% 9%,#422460b3,transparent 97%),
+    linear-gradient(#130e19,#0a090f 75%);
+}
+.company-intro {padding:clamp(52px,4.6vw,75px) 0 46px;text-align:center}
+.company-intro h1 {
+  color:#fff;font-size:clamp(57px,5.4vw,86px);
+  letter-spacing:-.066em;line-height:1.025;
+}
+.company-intro h1 span {color:#B397FF}
+@supports (background-clip:text) or (-webkit-background-clip:text) {
+  .company-intro h1 span {
+    background:linear-gradient(108deg,#CEBAFF,#B397FF 54%,#A886FF);
+    background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  }
+}
+@media (forced-colors:active) {
+  .company-intro h1 span {background:none;-webkit-text-fill-color:currentColor}
+}
+.company-intro p {
+  font-size:clamp(16px,1.35vw,20px);letter-spacing:-.03em;margin:22px auto 0;
+  line-height:1.52;color:#e2dce7;
+}
+.company-intro .artist-mark {
+  display:inline-block;width:clamp(124px,39vw,162px);height:auto;
+  margin-left:.12em;vertical-align:middle;
+}
+.shortcuts {display:none}
+.ranges {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.range {
+  display:flex;flex-direction:column;align-items:flex-start;
+  overflow:hidden;overflow:clip;border-radius:18px;border:1px solid #e0ceff29;
+  padding:31px 34px 0;transition:border-color .2s;
+}
+.range-play {
+  --accent:#ffb898;
+  background:radial-gradient(ellipse 84% 95% at 56% 92%,#572232,transparent 94%),
+    linear-gradient(132deg,#2d151e,#171121 86%);
+}
+.range-app {
+  background:radial-gradient(ellipse at 70% 120%,#4b457d,transparent 75%),
+    linear-gradient(128deg,#1f2136,#100f1d);
+}
+.range:hover {border-color:#f3deff61}
+.range h2 {font-size:clamp(30px,2.55vw,39px);letter-spacing:-.054em}
+.range p {color:#d8d2df;letter-spacing:-.022em;line-height:1.48;margin:12px 0 20px;max-width:96%}
+.range-play p {text-wrap:balance}
+.range .company-link {margin-top:auto}
+.range-art {position:relative;width:100%;height:clamp(190px,16.4vw,237px);align-self:center}
+.range-art img {
+  position:absolute;height:auto;display:block;border-radius:7px;
+  box-shadow:0 13px 29px -8px #000a,0 0 0 1px #ffffff20;
+}
+.range-verdicts img {width:60%}
+.range-verdicts img:first-child {left:1%;top:23%;transform:rotate(-8deg)}
+.range-verdicts img:nth-child(2) {right:1%;top:21%;transform:rotate(8deg)}
+.range-verdicts img:last-child {width:62%;left:19%;top:10%}
+.range-editors {width:106%}
+.range-editors img {width:36%;top:24%}
+.range-editors img:first-child {left:0;transform:rotate(-6deg)}
+.range-editors img:nth-child(2) {right:0;transform:rotate(6deg)}
+.range-editors img:last-child {top:16%;width:40%;left:30%}
+/* Keep both cards compact when the private captures aren't present. */
+.ranges:has([data-editor]:not([src])) .range-art {display:none}
+.ranges:has([data-editor]:not([src])) .range {padding-bottom:30px}
+.company-help {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,2.8vw,36px);
+  align-items:start;padding-block:clamp(36px,4vw,52px) 40px;
+}
+.company-help h2 {font-size:27px;margin-bottom:19px;letter-spacing:-.045em}
+.company-help p {font-size:15px;line-height:1.59}
+#education {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"heading enquiry" "copy enquiry";gap:9px 32px;
+  border-bottom:1px solid var(--line);padding-bottom:clamp(22px,2.4vw,32px);
+}
+#education h2 {grid-area:heading;margin:0}
+#education p {grid-area:copy;max-width:65ch}
+#education .company-link {grid-area:enquiry;align-self:center;justify-self:start;min-height:44px}
+#questions details {max-width:none}
+#questions details+details {border-top:1px solid var(--line)}
+#questions summary {
+  list-style:none;cursor:pointer;display:flex;gap:16px;align-items:center;
+  justify-content:space-between;font-size:15px;line-height:1.4;padding:15px 0;
+}
+#questions summary::-webkit-details-marker {display:none}
+#questions summary:focus-visible {outline-offset:1px;border-radius:4px}
+#questions summary::after {content:'+';font-size:20px;color:#cabcd6;line-height:1}
+#questions details[open] summary::after {content:'−'}
+#questions details:first-of-type summary {padding-top:2px;min-height:44px}
+#questions details p {max-width:70ch;padding:4px 20px 18px 0}
+#questions details a {color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
+/* MVP Series */
+.desktop-index main {
+  background:radial-gradient(ellipse 69% 530px at 14% 6%,#172244,transparent),
+    radial-gradient(ellipse 58% 530px at 81% 24%,#34172cbd,transparent);
+  padding:clamp(44px,5vw,77px) 0 55px;
+}
+.desktop-index h1 {font-size:clamp(50px,5vw,76px)}
+.desktop-index .series-summary {font-size:20px;line-height:1.4;margin-top:11px;color:#dbd2df}
+.app-selection {
+  display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:7%;align-items:center;
+  margin-top:45px;padding-top:51px;border-top:1px solid var(--line);
+}
+.company .report-open {
+  display:block;position:relative;cursor:zoom-in;
+  width:100%;padding:0;border:none;background:none;border-radius:10px;
+}
+.report-open img {width:100%;height:auto;display:block;border-radius:inherit;box-shadow:0 14px 30px -8px #000a,0 0 0 1px #ffffff20}
+.report-open svg {position:absolute;right:8px;bottom:8px;width:30px;height:30px;padding:5px;background:#101016;border:1px solid #ffffff40;border-radius:7px}
+.verdict-options {display:flex;gap:8px;justify-content:center;margin-top:20px}
+.company .verdict-options button {
+  border-radius:7px;border:1px solid #ffffff28;font-size:14px;background:#0d0c12;
+  padding:8px clamp(12px,2vw,22px);min-height:44px;letter-spacing:inherit;
+}
+.verdict-options button[aria-pressed=true] {background:var(--accent);color:#150b16;font-weight:700}
+.verdict-options button:hover {border-color:var(--accent)}
+.report-link {
+  display:flex;align-items:center;gap:7px;width:fit-content;min-height:44px;margin:5px auto 0;
+  font-size:14px;color:var(--accent);text-underline-offset:4px;
+}
+.report-link:hover {text-decoration:underline;color:white}
+.app-description h2 {font-size:clamp(38px,4vw,54px)}
+.app-description h2 a:hover {color:var(--accent)}
+.app-description p {font-size:19px;max-width:510px;margin-top:23px}
+.app-description .app-platforms {font-size:15px;margin-block:24px}
+.view-app {padding:14px 23px;border-radius:9px;line-height:1.3;gap:19px;background:linear-gradient(108deg,#7830d5,#ad217f);color:white}
+.view-app:hover {filter:brightness(1.12)}
+
+@media (max-width:1120px) {
+  .company .container {width:92%}
+  .range {padding:27px 25px 0}
+  .range p {font-size:15px;max-width:100%}
+}
+@media (max-width:960px) {
+  .company .topbar-inner {height:68px;gap:24px}
+  .ranges {gap:16px}
+  .range .company-link {font-size:14px}
+  .range p {font-size:14px;margin-bottom:16px}
+  .range p br {display:none}
+  .range h2 {font-size:28px}
+  .range-art {height:17vw}
+  .range-verdicts img {width:56%}
+  .range-verdicts img:last-child {width:60%;left:20%}
+  .app-selection {gap:5%}
+  .app-description p {font-size:16px}
+}
+@media (max-width:740px) {
+  .company .container {width:90%}
+  .company .topbar-inner {height:62px;gap:12px}
+  .company .brand {gap:5px}
+  .company .brand-name {font-size:17px}
+  .company .brand-mark {width:34px;height:34px;flex-basis:34px;margin-left:-4px}
+  .company-intro {padding:45px 0 30px}
+  .company-intro h1 {font-size:min(9.45vw,57px);line-height:1.07}
+  .company-intro p {font-size:min(4.4vw,15px);margin-top:17px}
+  .shortcuts {display:flex;justify-content:center;gap:11px;margin:24px auto 0}
+  .shortcuts a {
+    display:flex;gap:7px;align-items:center;justify-content:center;min-height:44px;
+    border:1px solid #ffffff36;border-radius:9px;background:#110e18b8;
+    font-size:13px;padding:9px 12px;font-weight:700;
+  }
+  .shortcuts svg {width:1.2em;height:1.2em}
+  .shortcuts a:hover {border-color:#ffffff8a}
+  .ranges,.app-selection {grid-template-columns:minmax(0,1fr);gap:18px}
+  .ranges {max-width:490px;margin:auto}
+  .range {padding:26px 23px 0;border-radius:15px}
+  .range p {font-size:15px;margin-bottom:14px;text-wrap:pretty}
+  .range h2 {font-size:27px}
+  .range-verdicts {height:clamp(140px,39vw,194px)}
+  .range-editors {height:clamp(130px,35vw,173px);margin-top:6px}
+  .company-help {padding:36px 0 25px;gap:26px;max-width:490px}
+  #education {grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "copy" "enquiry";gap:8px;padding-bottom:16px}
+  .company #education h2 {margin:0}
+  .company-help h2 {font-size:24px;margin-bottom:14px}
+  .company .footer-inner {gap:16px;padding-block:22px}
+  .company .footer-links {gap:14px;width:100%}
+  .company .footer-links a:last-child {margin-left:auto}
+  .desktop-index main {padding:38px 0}
+  .desktop-index h1 {font-size:clamp(38px,9.7vw,62px)}
+  .desktop-index .series-summary {font-size:17px}
+  .app-selection {margin-top:26px;padding-top:28px;gap:32px}
+  .app-description h2 {font-size:clamp(30px,8.85vw,36px)}
+  .app-description p {margin-top:15px}
+  .app-description .app-platforms {margin-block:18px;font-size:14px}
+}
+@media (max-width:365px) {
+  .company .brand-name {font-size:15px}
+  .company .nav>.plugins-link {font-size:13px}
+  .company .topbar-inner {gap:5px}
+  .shortcuts {gap:8px}
+  .shortcuts a {padding:8px 6px;gap:4px;font-size:12px}
+}
+
+/* Desktop product selection */
+.app-action {display:flex;align-items:center;gap:20px}
+.app-action [data-price] {font-size:24px;letter-spacing:-.04em}

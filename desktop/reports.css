@@ -1,0 +1,43 @@
+.report-viewer[open] {
+  display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;
+  background:radial-gradient(ellipse at 5% 10%,#38132673,transparent 60%),
+    radial-gradient(ellipse at 95% 5%,#3a235f80,transparent 65%);
+}
+.report-viewer::backdrop {background:#080810f5}
+.report-toolbar,.report-caption,.report-scale,.report-download {
+  display:flex;gap:12px;align-items:center;
+}
+.report-toolbar {
+  padding:10px max(16px,calc((100vw - 1160px)/2));color:var(--ink);font-size:15px;
+  background:#0a0911e0;border-bottom:1px solid var(--line);
+}
+.report-caption {flex:1;gap:18px}
+.report-caption strong {font-size:18px;letter-spacing:-.04em}
+.page-count {font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}
+.report-toolbar button,.report-download {
+  background:none;min-width:44px;min-height:44px;display:inline-flex;align-items:center;
+  justify-content:center;border:none;border-radius:50%;font-size:22px;padding:0;
+}
+.report-scale {gap:2px;margin:auto;position:absolute;left:50%;transform:translateX(-50%)}
+.report-scale button:nth-child(2) {font-size:14px;min-width:52px;font-variant-numeric:tabular-nums;border-radius:7px}
+.report-toolbar button:disabled {color:#827d8b;cursor:default}
+.report-download {color:var(--accent);gap:8px;font-size:14px;padding:0 8px;border-radius:7px}
+.report-toolbar .report-close {border:1px solid #ffffff35;background:#1a1823;font-size:25px}
+.report-download:hover,.report-toolbar button:enabled:hover {background:#302a40;color:white}
+.report-scroll {overflow:auto;overscroll-behavior:contain;padding-block:18px;touch-action:pan-x pan-y pinch-zoom}
+.report-scroll:focus-visible {outline-offset:-4px}
+.report-pages {margin:auto;display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.report-pages img {width:100%;height:auto;display:block;background:#f3f4f6;box-shadow:0 8px 26px #0007;cursor:zoom-in}
+.report-pages.enlarged img {cursor:zoom-out}
+.report-scroll [role=alert] {margin:42px auto;padding:0 16px;text-align:center}
+@media(max-width:650px) {
+  .report-toolbar {display:grid;grid-template-columns:1fr auto auto;gap:0 12px;padding:6px 12px}
+  .report-caption {gap:8px;justify-content:space-between;grid-column:1/-1;grid-row:1;min-height:31px}
+  .report-caption strong {font-size:15px}
+  .report-scale {position:static;transform:none;margin-left:-5px}
+  .report-scroll {padding-block:12px}
+  .report-download {font-size:13px;padding:0;gap:5px}
+}
+@media(max-width:365px) {
+  .report-download span {display:none}
+}

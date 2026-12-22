@@ -1,0 +1,63 @@
+/* Loaded only on the two effects pages. */
+.stage-actions {min-height:24px}
+.families {
+  display:flex;gap:clamp(22px,3.25vw,52px);align-items:center;
+  border-top:1px solid var(--line);padding:10px 0 0;
+}
+.families .family {
+  padding:0 0 2px;background:none;min-height:48px;border:0;border-bottom:2px solid transparent;
+  font-size:16px;letter-spacing:-.02em;font-weight:600;color:var(--muted);
+}
+.families .family:hover {color:var(--ink)}
+.families .family[aria-pressed=true] {color:var(--accent);border-color:currentColor}
+.afterparty .topics {border:0;padding-top:18px}
+.afterparty .topics[data-group=Character] {grid-template-columns:repeat(2,minmax(0,1fr))}
+.afterparty .topics .topic {min-height:90px}
+.afterparty .topic[data-key=lift] .detailcrop {width:min(100%,166px)}
+.afterparty [data-group=Controls] .detailcrop {width:58px}
+.afterparty [data-group=Character] .detailcrop {width:min(100%,192px)}
+.afterparty [data-group=Rhythm] .detailcrop {width:min(100%,112px)}
+.afterparty .spot[data-family=Controls] {border-radius:50%}
+.afterparty .spot:is([data-family=Rhythm],[data-family=Character]) {min-height:0}
+/* Keep a usable touch target without drawing over adjacent divisions. */
+.afterparty .spot:is([data-family=Rhythm],[data-family=Character])::before {
+  content:"";position:absolute;inset:50% 0 auto;transform:translateY(-50%);
+  height:max(24px,100%);
+}
+.afterparty .spot[data-family=Rhythm]:focus-visible {outline-offset:3px}
+.afterparty .spot[data-family=Character] {border-radius:7px}
+.listening {margin-top:24px}
+.transport {display:flex;gap:var(--control-gap);align-items:center}
+.transport button {font-size:15px;font-weight:650;border:none;border-radius:8px}
+.transport .start-take {
+  display:inline-flex;gap:10px;align-items:center;justify-content:center;
+  padding:0 18px;background:var(--accent);color:#161115;min-height:var(--control-height);flex:1;
+}
+.start-take:hover {filter:brightness(1.1)}
+.start-take::before {
+  content:"";width:0;height:0;
+  border:6px solid transparent;border-right:none;border-left:10px solid;
+}
+.start-take[data-state=playing]::before {width:4px;height:13px;border:0;border-inline:4px solid}
+.start-take[data-state=loading]::before {width:10px;height:10px;border:none;background:currentColor}
+.bypass {display:flex;align-items:center;padding:2px;border-radius:10px;border:1px solid #ffffff36;background:#0e0d12}
+.mix-settings {display:flex;align-items:center;gap:18px}
+.mix-settings .bypass button {font-size:14px;font-weight:650;border:none;border-radius:8px}
+.bypass button {min-height:44px;min-width:var(--option-width);background:none}
+.bypass button[aria-pressed=true] {background:#ffffff20;color:var(--ink)}
+.bypass button:disabled {color:#8a848b;cursor:default}
+.take-label {font-size:14px;line-height:1.4;margin:10px 0 0;min-height:2.8em;color:var(--muted)}
+.take-label::first-letter {text-transform:uppercase}
+@media (max-width:1080px) {
+  .afterparty .topics .topic {display:grid;grid-template:54px auto / minmax(0,1fr);justify-items:center}
+  .transport .start-take {padding:0 8px;gap:6px}
+}
+@media (max-width:760px) {
+  .families {justify-content:space-between;padding-top:6px;gap:4px}
+  .families .family {font-size:clamp(12px,3.6vw,15px)}
+  .afterparty .topics {padding-top:12px}
+  .afterparty .topics .topic {min-height:84px;font-size:clamp(13px,3.6vw,15px);grid-template-rows:48px auto}
+  .afterparty [data-group=Controls] .detailcrop {width:48px}
+  .afterparty .topics:not(.illustrated) .topic {display:flex;min-height:48px}
+  .listening {margin-top:0}
+}
