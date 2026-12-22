@@ -58,15 +58,11 @@ body > .fca-snow-2026::after {
     opacity: .78;
   }
 }
-@media (max-width: 350px), (max-height: 360px), print, (forced-colors: active) {
+@media (min-width: 1001px) and (max-height: 360px), print, (forced-colors: active) {
   body > .fca-snow-2026 { display: none }
 }
 html[data-fca-no-snow] body > .fca-snow-2026, body:has(dialog[open]) > .fca-snow-2026 {
   display: none
-}
-/* The signed review uses several different content widths. */
-@media (max-width: 740px) {
-  body > .fca-snow-2026 { display: none }
 }
 body:has(.menu-toggle[aria-expanded=true], [aria-modal=true]:not([hidden]):not(dialog)) > .fca-snow-2026,
 html:has(:fullscreen) body > .fca-snow-2026 { display: none }
@@ -77,4 +73,25 @@ html:has(:fullscreen) body > .fca-snow-2026 { display: none }
 .series[data-product] .fca-snow-2026 > .snow-bottom {
   --snow-depth: 32px;
   opacity: .66;
+}
+
+/* Phones have a 5% side margin. The desktop 16px inset would leave
+   almost no space. Centre the first crystal inside the outer 4%. */
+@media (max-width: 740px), (max-width: 1000px) and (max-height: 480px) {
+  body > .fca-snow-2026 { z-index: 1 }
+  body > .fca-snow-2026::before,
+  body > .fca-snow-2026::after {
+    width: min(4%, 22px);
+    background-size: 60px auto;
+    background-position-x: -7px;
+    opacity: .96;
+    -webkit-mask-image: linear-gradient(to right, #000 62%, transparent);
+    mask-image: linear-gradient(to right, #000 62%, transparent);
+  }
+  /* Fade out below the sticky header and above the bottom edge. */
+  body > .fca-snow-2026 > span {
+    height: 14px;
+    -webkit-mask-image: linear-gradient(to bottom, #0009, transparent);
+    mask-image: linear-gradient(to bottom, #0009, transparent);
+  }
 }
