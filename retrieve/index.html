@@ -199,6 +199,7 @@
         });
 
         const data = await res.json();
+        if (!res.ok || data?.ok !== true) throw new Error("Licence retrieval failed");
 
         msg.textContent =
           data.message || "If we found a licence for that email address, we have sent it to you.";

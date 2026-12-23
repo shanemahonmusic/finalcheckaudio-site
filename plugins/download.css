@@ -1,0 +1,63 @@
+@font-face {
+  font-family:Inter;src:url("/assets/Inter-Bold.woff") format("woff");font-weight:700;font-display:swap;
+}
+.series.download {background:#0b0a10}
+.series.download::before {
+  height:min(100vh,920px);
+  background:radial-gradient(ellipse 54% 58% at 68% 18%,color-mix(in srgb,var(--halo) 32%,transparent),transparent 90%),
+    radial-gradient(ellipse 51% 67% at 9% 0,#57182888,transparent 84%);
+}
+.series.download .download-wrap {width:min(840px,100%);margin:0 auto 38px}
+.download-wrap .back {margin-top:clamp(14px,3vw,32px)}
+.download-title {display:flex;align-items:center;justify-content:space-between;gap:4%;margin:clamp(24px,3vw,38px) 0}
+.download-title img {width:26%;height:auto;box-shadow:0 10px 24px #08061180,0 0 0 1px #ffffff30;border-radius:5px}
+.download-title h1 {font:700 clamp(39px,7vw,74px)/1.02 Inter,Arial,sans-serif;letter-spacing:-.069em;margin:15px 0 0 -.04em}
+.download-title h1 span {color:var(--accent)}
+.download-title .eyebrow {font:600 12px/1.3 var(--mono);letter-spacing:.11em}
+.download-wrap .download-options {border-block:1px solid var(--line);padding:28px 0 22px}
+.download-wrap .download-options h2,.download-wrap .instructions h2 {
+  font:700 clamp(19px,2vw,23px)/1.25 Inter,Arial,sans-serif;letter-spacing:-.04em;margin:0
+}
+.download-wrap .demo-platforms {gap:16px;margin-top:20px}
+.download-wrap .demo-platforms button {
+  border:1px solid #ffffff36;padding:20px 22px 22px;border-radius:12px;text-align:left;
+  background:#ffffff06;transition:border-color .15s,background-color .15s
+}
+.download-wrap button b {display:flex;align-items:center;gap:9px;font-size:20px;letter-spacing:-.035em}
+.download-wrap button b svg {color:var(--accent);flex:none;align-self:center}
+.download-wrap button span {font-size:15px;line-height:1.45;margin-top:8px}
+.download-wrap .demo-platforms button:hover,.download-wrap .demo-platforms button[aria-pressed=true] {
+  border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent);color:var(--ink)
+}
+.download-wrap p {font-size:16px;line-height:1.55;margin:9px 0 0;color:var(--muted);text-wrap:pretty}
+.download-wrap #purchase-state {font-size:15px;line-height:1.5;min-height:3em;margin-top:14px}
+.instructions {display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,4vw,54px);padding:28px 0}
+.instructions a,.support a {color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.instructions a:hover,.support a:hover {color:var(--ink)}
+.download-wrap p.support {margin:0 0 10px;font-size:15px}
+.download-wrap strong {color:var(--ink);font-weight:600;white-space:nowrap}
+.download-wrap details {color:var(--muted);line-height:1.65;font-size:14px}
+.download-wrap summary {cursor:pointer;min-height:44px;line-height:44px;color:var(--accent)}
+.download-wrap code {overflow-wrap:anywhere}
+@media (max-width:760px) {
+  .download-wrap .demo-platforms {gap:12px}
+  .download-wrap .demo-platforms button {padding:15px}
+  .download-wrap button b {font-size:18px}
+  .download-wrap button span {font-size:14px}
+  .download-wrap .download-options {padding:23px 0 12px}
+  .instructions {padding:23px 0}
+  .download-wrap .eyebrow {font-size:11px}
+  .download-wrap p {font-size:15px}
+}
+@media (max-width:570px) {
+  .download-wrap .demo-platforms,.instructions {grid-template-columns:1fr}
+  .download-wrap .demo-platforms {gap:10px;margin-top:16px}
+  .instructions {gap:19px}
+  .download-wrap .demo-platforms button {padding:15px 17px}
+  .download-wrap button span {margin-top:6px}
+  .download-title img {display:none}
+  .download-title h1 {font-size:clamp(43px,12vw,63px)}
+}
+@media (prefers-reduced-motion:reduce) {
+  .download-wrap .demo-platforms button {transition:none}
+}

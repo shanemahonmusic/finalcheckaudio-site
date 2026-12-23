@@ -58,7 +58,10 @@
   <main class="container" id="main">
     <div class="product-bar">
       <a class="back" href="/plugins/"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg> <span>The Play Series</span></a>
-      <span class="tps-availability">Coming soon</span>
+      <div class="product-actions">
+      <button type="button" class="free-demo" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Free demo</button>
+      <button type="button" class="buy-plugin" aria-haspopup="dialog">Buy</button>
+    </div>
     </div>
     <section class="instrument" aria-labelledby="name">
       <div class="intro">
@@ -143,7 +146,14 @@
         </div>
       </div>
     </section>
-    <section class="session" aria-labelledby="session-name"><div><h2 id="session-name">TEXTURE is coming soon.</h2><p>You can hear it in action on this page.</p></div></section>
+    <section class="session" aria-labelledby="session-name">
+      <div><h2 id="session-name">Try TEXTURE in your own session.</h2>
+      <p>Start your seven-day trial in the plug-in.</p></div>
+      <div class="product-actions">
+      <button type="button" class="free-demo" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Free demo</button>
+      <button type="button" class="buy-plugin" aria-haspopup="dialog">Buy TEXTURE</button>
+    </div>
+    </section>
     <nav class="related" aria-label="More from The Play Series">
       <a class="all" href="/plugins/">The Play Series<img class="artist-mark" src="/assets/Shane-Mahon-White.svg" width="2091" height="451" alt="by Shane Mahon"></a>
         <a href="/plugins/afterparty/" class="afterparty"><span>TPS 002</span> AFTERPARTY <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
@@ -164,5 +174,34 @@
 </div>
   </div>
 </footer>
+<dialog class="purchase-preview" aria-labelledby="purchase-name purchase-kind" aria-describedby="purchase-scope purchase-state">
+    <div class="preview-body">
+      <div class="preview-product">
+        <div class="preview-art" aria-hidden="true"></div>
+        <div>
+          <p class="eyebrow" id="purchase-kind"></p>
+          <h2 id="purchase-name">TEXTURE</h2>
+        </div>
+        <button type="button" class="preview-close" aria-label="Close" autofocus><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+      </div>
+      <div class="preview-line" id="purchase-scope"><span></span><strong></strong></div>
+      <div class="demo-platforms" role="group" aria-label="Choose a computer">
+      <button type="button" data-platform="mac" aria-pressed="false" aria-label="Download for Mac, Apple Silicon and Intel · AU and VST3">
+        <b>Mac</b>
+        <span>AU and VST3</span>
+      </button>
+      <button type="button" data-platform="windows" aria-pressed="false" aria-label="Download for Windows, x64 · VST3">
+        <b>Windows</b>
+        <span>x64 VST3</span>
+      </button>
+    </div>
+      <p id="purchase-state" role="status" aria-atomic="true"></p>
+      <button type="button" class="checkout" disabled>Checkout unavailable</button>
+      <a class="download-help" href="/success/texture/">Installation and activation</a>
+      <button type="button" class="preview-return">Back to TEXTURE</button>
+    </div>
+  </dialog>
+  <script type="application/json" id="release">{"sku":"TPS001","amount":1500,"files":{"mac":{"url":"https://downloads.finalcheckaudio.com/plugins/texture/1.0/TPS-001-TEXTURE-1.0-macOS.zip","bytes":35028579,"sha256":"7fa0d437fe8b46cc14bc14881912dbf88a925658ee62407c05f362930a11fdcf"},"windows":{"url":"https://downloads.finalcheckaudio.com/plugins/texture/1.0/TPS-The-Play-Series-TPS001-1.0.0-Windows-x64-UNSIGNED.exe","bytes":15204626,"sha256":"11a932819e88452775c00589a29b3150bb07ef44e63717773620274eaceee658"}}}</script>
+  <script type="module" src="/plugins/texture/purchase-5ef2d4e3fce03678.js"></script>
 </body>
 </html>
