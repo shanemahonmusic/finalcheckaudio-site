@@ -22,10 +22,11 @@
   <script defer src="/plugins/media.js"></script>
   <script defer src="/plugins/interaction.js"></script>
   <script defer src="/studio.js"></script>
-  <script defer src="/plugins/play.js"></script>
+  <script defer src="/plugins/groove/demo.js"></script>
   <link rel="stylesheet" href="/plugins/product.css">
   <link rel="stylesheet" href="/plugins/actions.css?v=5fab6a57889d6536">
-<link rel="stylesheet" href="/seasonal/fca-snow.css">
+  <link rel="stylesheet" href="/plugins/groove/demo.css">
+  <link rel="stylesheet" href="/seasonal/fca-snow.css">
   <script defer src="/seasonal/fca-snow.js"></script>
 </head>
 <body id="top" class="studio series groove" data-product="groove">
@@ -67,7 +68,7 @@
         <p class="eyebrow">TPS 003 <span>Drum instrument</span></p>
         <h1 id="name">GROOVE</h1>
         <p class="outcome">Load your own kit.<br><strong>Find a different rhythm.</strong></p>
-        <p class="instrument-copy">Turn up to eight one-shots into a drum pattern. Keep the hits you like and change the rest.</p>
+        <p class="instrument-copy">Keep the sounds you like and flip the rest. Try eight mixes of the house kit.</p>
       </div>
       <div class="stage">
         <div class="editor-map">
@@ -75,50 +76,62 @@
             <img data-editor="groove" data-lightbox="editors" alt="GROOVE with eight loaded sample slots, Make It Move and the colour-coded drum pattern" width="1240" height="930">
             <span class="expand"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span>
           </button>
+          <div class="gw-face" hidden>
+            <div class="gw-kit" role="group" aria-label="Kit sounds"></div>
+            <button class="gw-map-button gw-clock" type="button" title="Focus on the drum pattern" aria-label="Focus on the drum pattern" aria-pressed="false">
+              <canvas width="878" height="312" aria-hidden="true"></canvas>
+            </button>
+            <button type="button" data-act="move" class="gw-map-button gw-move-area" aria-label="Make It Move on the plug-in" title="Make It Move"></button>
+            <button type="button" data-act="keep" class="gw-map-button gw-keep-area" aria-label="Keep on the plug-in" title="Keep"></button>
+            <button type="button" data-act="flip" class="gw-map-button gw-flip-area" aria-label="Flip on the plug-in" title="Flip"></button>
+            <button type="button" data-act="return" class="gw-map-button gw-return-area" aria-label="Return on the plug-in" title="Return"></button>
+            <span class="gw-readout" aria-hidden="true"></span>
+          </div>
         </div>
-        <video class="tour" controls playsinline preload="none" aria-label="GROOVE performance" hidden></video>
-        <div class="stage-actions">
-          <span class="guide-hint" hidden>Select a control on the plug-in or below.</span>
-          <button class="watch" type="button" hidden>
-            <span><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M3 1l11 7-11 7Z"/></svg> Play GROOVE</span>
-            <span hidden>Back to controls</span>
-          </button>
+        <div class="gw-bottom" hidden>
+          <button class="gw-focus" type="button" aria-pressed="false"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg><span>Focus on the dial</span></button>
+          <div class="gw-options">
+            <span class="gw-tip">Tap a pad to hear it</span>
+            <button type="button" class="gw-mute" hidden>Mute</button>
+            <button type="button" class="gw-pin" hidden>Keep</button>
+            <button type="button" class="gw-clear" hidden>Release all</button>
+          </div>
         </div>
-        <p role="status" class="video-status"></p>
       </div>
-      <div class="audition">
-        <div class="availability"></div>
+      <div class="audition gw-controls" hidden>
+        <div class="gw-controls-row">
+          <button type="button" class="gw-play"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M5 3.9q0-2 1.7-1L21 11q1.7 1 0 2L6.7 21.1q-1.7 1-1.7-1Z"/></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M5 4h4v16H5zM15 4h4v16h-4z"/></svg><span>Play GROOVE</span></button>
+          <button type="button" class="gw-move" data-act="move"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 1c2 7 4 9 11 11-7 2-9 4-11 11-2-7-4-9-11-11 7-2 9-4 11-11Z"/></svg><span>Make It Move</span></button>
+        </div>
+        <div class="gw-bank" role="group" aria-label="Choose a mix"></div>
+        <div class="gw-tempo">
+          <label for="gw-tempo">Tempo</label>
+          <input id="gw-tempo" type="range" min="100" max="140" step="1" value="120" aria-describedby="gw-rate-tip">
+          <output id="gw-bpm" for="gw-tempo">120 BPM</output>
+          <button type="button" class="gw-reset" title="Reset to 120 BPM" aria-label="Reset to 120 BPM"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 1 1 1.7 7M3 4v6h6"/></svg></button>
+        </div>
+        <span class="gw-sr" id="gw-rate-tip">Changing the speed also changes the pitch of this recording.</span>
+        <div class="gw-line"><strong class="gw-pattern">A · Original</strong><span id="gw-live" role="status" aria-atomic="true">Tap a sound, then Keep to hold its part.</span></div>
       </div>
     </section>
-    <section class="explore" aria-label="Explore GROOVE">
+    <section class="explore gw-explore" aria-label="Try GROOVE" hidden>
       <div class="explanation">
         <p class="guide-label">Drum pattern</p>
-        <div id="guide-notes" aria-live="polite" aria-atomic="true">
-          <div data-area="743 253 973 219" data-crop="502 253 482 211">
-            <h2>Load a kit</h2>
-            <p>Drop up to eight one-shots into the slots.</p>
-            <p>Each colour follows a sound from the kit to the pattern.</p>
-          </div>
-          <div data-area="440 481 326 62" data-crop="440 481 336 72" data-initial>
-            <h2>Make It Move</h2>
-            <p>Lock the kick and clap. Change the pattern around them.</p>
-            <p>Follow the hats and percussion as the beat turns round.</p>
-          </div>
-          <div data-area="735 756 842 328">
-            <h2>Follow the hits</h2>
-            <p>Match each number on the dial to a sound in your kit.</p>
-            <p>Watch where the offbeat hits fall between the kicks.</p>
-          </div>
-          <div data-area="900 481 588 62" data-crop="900 481 600 74">
-            <h2>Keep or flip</h2>
-            <p>Save a phrase with Keep. Try a variation with Flip.</p>
-            <p>Return takes you back. Drag the finished WAV into your session.</p>
-          </div>
+        <div id="guide-notes" class="interactive">
+          <div data-area="move" aria-hidden="false"><h2>Make It Move</h2><p>Try eight mixes of the same house kit. Tap a pad, then Keep to hold its part while the rest changes.</p></div>
+          <div data-area="keep" aria-hidden="true"><h2>Keep</h2><p>Select a sound and hit Keep to lock it. Do the same to release it. With no pad selected, Keep saves the whole mix.</p></div>
+          <div data-area="flip" aria-hidden="true"><h2>Flip</h2><p>Jump to the next mix without waiting for the bar. Any sounds you’ve kept stay in place.</p></div>
+          <div data-area="return" aria-hidden="true"><h2>Return</h2><p>Bring back the mix and tempo you saved. If you haven’t saved a mix yet, return to the original.</p></div>
         </div>
       </div>
       <div class="guide-cards">
         <div class="guide-tray"><span class="sr-only">Have a go</span></div>
-        <div class="topics" role="group" aria-label="GROOVE control guide" hidden></div>
+        <div class="topics" role="group" aria-label="Pattern controls">
+          <button type="button" class="topic" data-act="move" aria-controls="guide-notes" aria-pressed="true"><svg aria-hidden="true" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" fill="currentColor" d="M12 1c2 7 4 9 11 11-7 2-9 4-11 11-2-7-4-9-11-11 7-2 9-4 11-11Z"/></svg><span>Make It Move</span></button>
+          <button type="button" class="topic" data-act="keep" aria-controls="guide-notes" aria-pressed="false"><svg aria-hidden="true" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4q0-1.5 1.5-1.5h10q1.5 0 1.5 1.5v17L12 17l-6.5 4Z"/></svg><span>Keep</span></button>
+          <button type="button" class="topic" data-act="flip" aria-controls="guide-notes" aria-pressed="false"><svg aria-hidden="true" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h1.5c7 0 7 12 14.5 12h2m-3 3 3-3-3-3M3 18h1.5c2 0 3.6-1.3 5-3.1M14.5 9C16 7.1 17.3 6 19 6h2m-3-3 3 3-3 3"/></svg><span>Flip</span></button>
+          <button type="button" class="topic" data-act="return" aria-controls="guide-notes" aria-pressed="false"><svg aria-hidden="true" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4 3 9.5 8.5 15M3 9.5h11a5 5 0 0 1 0 10H9"/></svg><span>Return</span></button>
+        </div>
       </div>
     </section>
     <section class="formats">
