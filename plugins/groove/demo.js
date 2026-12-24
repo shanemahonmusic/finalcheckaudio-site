@@ -120,18 +120,18 @@
     c.fillStyle='#e4e8df';c.font='14px Inter, sans-serif';c.fillText(count+' / 8 sounds',439,182);
     marks.forEach((hits,k)=>{
       const a=k*tau/16,x=439+392*Math.sin(a),y=157-131*Math.cos(a);
-      if(!hits.length)ellipse(x,y,14,14,'#101615','#41524a',1.2);
-      hits.forEach((i,j)=>{
-        const r=hits.length>1?15.8:18.7;
-        const offset=j*36;
-        const xx=x-offset*Math.sin(a),yy=y+offset*Math.cos(a);
+      // One marker per step in pad order. All active layers still light their pads.
+      const i=hits[0];
+      if(i===undefined)ellipse(x,y,14,14,'#101615','#41524a',1.2);
+      else {
+        const r=18.7;
         const chosen=state.selected===i;
         c.shadowColor=colors[i];c.shadowBlur=step===k?21:8;
-        ellipse(xx,yy,r,r,colors[i],chosen?'#fff':null,3);
+        ellipse(x,y,r,r,colors[i],chosen?'#fff':null,3);
         c.shadowBlur=0;
-        if(state.locks[i])ellipse(xx,yy,r+4,r+4,null,colors[i],2);
-        c.fillStyle='#0a1212';c.font='bold 18px Inter, sans-serif';c.fillText(i+1,xx,yy+1);
-      });
+        if(state.locks[i])ellipse(x,y,r+4,r+4,null,colors[i],2);
+        c.fillStyle='#0a1212';c.font='bold 18px Inter, sans-serif';c.fillText(i+1,x,y+1);
+      }
       if(k===step)ellipse(x,y,23,23,null,'#fbffee',2.6);
     });
     pads.forEach((b,i)=>b.classList.toggle('sounding',step>=0 && marks[step].includes(i)));
