@@ -25,7 +25,7 @@
   <script defer src="/studio.js"></script>
   <script type="module" src="/plugins/effects.js"></script>
   <link rel="stylesheet" href="/plugins/product.css">
-  <link rel="stylesheet" href="/plugins/actions.css?v=43961a05c323892b">
+  <link rel="stylesheet" href="/plugins/actions.css?v=5fab6a57889d6536">
 <link rel="stylesheet" href="/seasonal/fca-snow.css">
   <script defer src="/seasonal/fca-snow.js"></script>
 </head>
@@ -56,12 +56,11 @@
     </div>
   </header>
   <main class="container" id="main">
-    <p class="mac-notice" id="mac-notice"><strong>Mac installers are being updated.</strong> If you use a Mac, please wait before buying.</p>
     <div class="product-bar">
       <a class="back" href="/plugins/"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg> <span>The Play Series</span></a>
       <div class="product-actions">
       <button type="button" class="free-demo" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Free demo</button>
-      <button type="button" class="buy-plugin" aria-describedby="mac-notice" aria-haspopup="dialog">Buy</button>
+      <button type="button" class="buy-plugin" aria-haspopup="dialog">Buy</button>
     </div>
     </div>
     <section class="instrument" aria-labelledby="name">
@@ -142,18 +141,17 @@
       <div>
         <div>
           <h3>Formats under review</h3>
-          <p>Windows x64 VST3 · Mac downloads temporarily paused</p>
+          <p>Version 1.0.0 · Mac AU and VST3 · Windows x64 VST3</p>
           <p>Host and operating system support is still being tested.</p>
         </div>
       </div>
     </section>
     <section class="session" aria-labelledby="session-name">
       <div><h2 id="session-name">Try TEXTURE in your own session.</h2>
-      <p>Start your seven-day trial in the plug-in.</p>
-      <p class="mac-notice"><strong>Mac installers are being updated.</strong> If you use a Mac, please wait before buying.</p></div>
+      <p>Start your seven-day trial in the plug-in.</p></div>
       <div class="product-actions">
       <button type="button" class="free-demo" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Free demo</button>
-      <button type="button" class="buy-plugin" aria-describedby="mac-notice" aria-haspopup="dialog">Buy TEXTURE</button>
+      <button type="button" class="buy-plugin" aria-haspopup="dialog">Buy TEXTURE</button>
     </div>
     </section>
     <nav class="related" aria-label="More from The Play Series">
@@ -176,7 +174,7 @@
 </div>
   </div>
 </footer>
-<dialog class="purchase-preview" aria-labelledby="purchase-name purchase-kind" aria-describedby="purchase-scope mac-status purchase-state">
+<dialog class="purchase-preview" aria-labelledby="purchase-name purchase-kind" aria-describedby="purchase-scope purchase-state">
     <div class="preview-body">
       <div class="preview-product">
         <div class="preview-art" aria-hidden="true"></div>
@@ -187,10 +185,13 @@
         <button type="button" class="preview-close" aria-label="Close" autofocus><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
       </div>
       <div class="preview-line" id="purchase-scope"><span></span><strong></strong></div>
-      <p class="mac-notice" id="mac-status"><strong>Mac installers are being updated.</strong> If you use a Mac, please wait before buying.</p>
-      <div class="demo-platforms" role="group" aria-label="Windows installer">
+      <div class="demo-platforms" role="group" aria-label="Choose a computer">
+      <button type="button" data-platform="mac" aria-pressed="false" aria-label="Download for Mac, Apple Silicon and Intel · AU and VST3">
+        <b>Mac</b>
+        <span>AU and VST3</span>
+      </button>
       <button type="button" data-platform="windows" aria-pressed="false" aria-label="Download for Windows, x64 · VST3">
-        <b>Download for Windows</b>
+        <b>Windows</b>
         <span>x64 VST3</span>
       </button>
     </div>
@@ -200,7 +201,7 @@
       <button type="button" class="preview-return">Back to TEXTURE</button>
     </div>
   </dialog>
-  <script type="application/json" id="release">{"sku":"TPS001","amount":1500,"files":{"windows":{"url":"https://downloads.finalcheckaudio.com/plugins/texture/1.0/TPS-The-Play-Series-TPS001-1.0.0-Windows-x64-UNSIGNED.exe","bytes":15204626,"sha256":"11a932819e88452775c00589a29b3150bb07ef44e63717773620274eaceee658"}}}</script>
-  <script type="module" src="/plugins/texture/purchase-05acde554f5e8d1b.js"></script>
+  <script type="application/json" id="release">{"sku":"TPS001","amount":1500,"files":{"mac":{"url":"https://downloads.finalcheckaudio.com/plugins/texture/1.0/TPS-001-TEXTURE-1.0-macOS-r2.zip","bytes":35036552,"sha256":"2fb0ef355981efb4e9969f64abb5a7825661ac0247d8a0cea7e37853bc55a9cc"},"windows":{"url":"https://downloads.finalcheckaudio.com/plugins/texture/1.0/TPS-The-Play-Series-TPS001-1.0.0-Windows-x64-UNSIGNED.exe","bytes":15204626,"sha256":"11a932819e88452775c00589a29b3150bb07ef44e63717773620274eaceee658"}}}</script>
+  <script type="module" src="/plugins/texture/purchase-88a0caed44f31dae.js"></script>
 </body>
 </html>
