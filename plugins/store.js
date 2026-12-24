@@ -7,12 +7,11 @@ const offer = null;
 const checkoutAvailable = () => offer?.active===true && location.origin==='https://finalcheckaudio.com' &&
   location.pathname==='/plugins/'+offer.slug+'/' && offer.slug===slug &&
   scope.sku===offer.sku && scope.amount===offer.amount &&
-  scope.files.mac && scope.files.windows && window.top===window.self;
+  !scope.files.mac && scope.files.windows && window.top===window.self;
 const status = document.querySelector('#purchase-state');
 const platformList = document.querySelector('.demo-platforms');
-const platformNames = {mac:'Mac', windows:'Windows'};
+const platformNames = {windows:'Windows'};
 const instructions = {
-  mac:'Close your DAW, unzip the installer and open it to install the Audio Unit and VST3.',
   windows:'Close your DAW and open the x64 VST3 installer. It is unsigned. If Windows blocks it, keep security on and contact support.'
 };
 
@@ -25,12 +24,14 @@ function cancel() {
 window.addEventListener('pagehide', cancel);
 async function getFile(platform) {
   cancel();
+  if(platform!=='windows') {
+    status.textContent='Mac installers are being updated.';
+    return;
+  }
   const choice=platformNames[platform];
   const file=scope.files[platform];
   if(!file) {
-    status.textContent=choice+' downloads are unavailable. '+(platform==='mac'
-      ?'The Mac installer includes both AU and VST3 for Apple Silicon and Intel.'
-      :'On Windows, use a 64-bit DAW with VST3 support.');
+    status.textContent='Windows downloads are unavailable. Please contact support.';
     return;
   }
   const controller=request=new AbortController();
@@ -41,7 +42,7 @@ async function getFile(platform) {
     const url = new URL(file.url);
     if(url.origin!=='https://downloads.finalcheckaudio.com' ||
        !url.pathname.startsWith('/plugins/'+slug+'/1.0/') ||
-       url.search || url.hash || !crypto.subtle) throw Error();
+       !url.pathname.endsWith('-Windows-x64-UNSIGNED.exe') || url.search || url.hash || !crypto.subtle) throw Error();
     const response=await fetch(file.url,{signal,redirect:'error',credentials:'omit',referrerPolicy:'no-referrer'});
     if(response.status!==200 || response.url!==file.url) throw Error();
     const reader=response.body.getReader();
@@ -100,7 +101,7 @@ if(dialog) {
       platformList.hidden=!demo;
       for(const item of platformList.children) item.setAttribute('aria-pressed','false');
       status.textContent=demo
-        ?'Choose your computer. Your seven days start when you select Start 7-day trial in the plug-in. No card required.'
+        ?'Your seven days start when you select Start 7-day trial in the plug-in. No card required.'
         :checkoutAvailable()?'We’ll email your activation code once payment clears.':'Purchases are coming soon. Try the full plug-in free for seven days.';
       dialog.showModal();
     });

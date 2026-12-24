@@ -145,3 +145,9 @@ body:has(.purchase-preview[open]) {overflow:hidden}
   .demo-platforms button {padding-inline:8px}
   .demo-platforms button span {font-size:13px}
 }
+
+/* Temporary Mac installer notice */
+.series .mac-notice {font-size:15px;line-height:1.5;color:var(--ink);margin:14px 0 0}
+.series .mac-notice strong {color:var(--accent);white-space:normal}
+.series main > .mac-notice {padding-bottom:14px;border-bottom:1px solid var(--line)}
+.series .demo-platforms button:only-child {grid-column:1/-1}

@@ -24,7 +24,7 @@
   <script defer src="/studio.js"></script>
   <script defer src="/plugins/play.js"></script>
   <link rel="stylesheet" href="/plugins/product.css">
-  <link rel="stylesheet" href="/plugins/actions.css">
+  <link rel="stylesheet" href="/plugins/actions.css?v=43961a05c323892b">
 <link rel="stylesheet" href="/seasonal/fca-snow.css">
   <script defer src="/seasonal/fca-snow.js"></script>
 </head>
@@ -55,11 +55,12 @@
     </div>
   </header>
   <main class="container" id="main">
+    <p class="mac-notice" id="mac-notice"><strong>Mac installers are being updated.</strong> If you use a Mac, please wait before buying.</p>
     <div class="product-bar">
       <a class="back" href="/plugins/"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg> <span>The Play Series</span></a>
       <div class="product-actions">
       <button type="button" class="free-demo" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Free demo</button>
-      <button type="button" class="buy-plugin" aria-haspopup="dialog">Buy</button>
+      <button type="button" class="buy-plugin" aria-describedby="mac-notice" aria-haspopup="dialog">Buy</button>
     </div>
     </div>
     <section class="instrument" aria-labelledby="name">
@@ -126,7 +127,7 @@
       <div>
         <div>
           <h3>Formats under review</h3>
-          <p>Mac AU and VST3 · Windows x64 VST3</p>
+          <p>Windows x64 VST3 · Mac downloads temporarily paused</p>
           <p>Host and operating system support is still being tested.</p>
         </div>
         <div>
@@ -137,10 +138,11 @@
     </section>
     <section class="session" aria-labelledby="session-name">
       <div><h2 id="session-name">Try GROOVE in your own session.</h2>
-      <p>Start your seven-day trial in the plug-in.</p></div>
+      <p>Start your seven-day trial in the plug-in.</p>
+      <p class="mac-notice"><strong>Mac installers are being updated.</strong> If you use a Mac, please wait before buying.</p></div>
       <div class="product-actions">
       <button type="button" class="free-demo" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Free demo</button>
-      <button type="button" class="buy-plugin" aria-haspopup="dialog">Buy GROOVE</button>
+      <button type="button" class="buy-plugin" aria-describedby="mac-notice" aria-haspopup="dialog">Buy GROOVE</button>
     </div>
     </section>
     <nav class="related" aria-label="More from The Play Series">
@@ -163,7 +165,7 @@
 </div>
   </div>
 </footer>
-<dialog class="purchase-preview" aria-labelledby="purchase-name purchase-kind" aria-describedby="purchase-scope purchase-state">
+<dialog class="purchase-preview" aria-labelledby="purchase-name purchase-kind" aria-describedby="purchase-scope mac-status purchase-state">
     <div class="preview-body">
       <div class="preview-product">
         <div class="preview-art" aria-hidden="true"></div>
@@ -174,13 +176,10 @@
         <button type="button" class="preview-close" aria-label="Close" autofocus><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
       </div>
       <div class="preview-line" id="purchase-scope"><span></span><strong></strong></div>
-      <div class="demo-platforms" role="group" aria-label="Choose a computer">
-      <button type="button" data-platform="mac" aria-pressed="false" aria-label="Download for Mac, Apple Silicon and Intel · AU and VST3">
-        <b>Mac</b>
-        <span>AU and VST3</span>
-      </button>
+      <p class="mac-notice" id="mac-status"><strong>Mac installers are being updated.</strong> If you use a Mac, please wait before buying.</p>
+      <div class="demo-platforms" role="group" aria-label="Windows installer">
       <button type="button" data-platform="windows" aria-pressed="false" aria-label="Download for Windows, x64 · VST3">
-        <b>Windows</b>
+        <b>Download for Windows</b>
         <span>x64 VST3</span>
       </button>
     </div>
@@ -190,7 +189,7 @@
       <button type="button" class="preview-return">Back to GROOVE</button>
     </div>
   </dialog>
-  <script type="application/json" id="release">{"sku":"TPS004","amount":2000,"files":{"mac":{"url":"https://downloads.finalcheckaudio.com/plugins/groove/1.0/TPS-003-GROOVE-1.0-macOS.zip","bytes":31827767,"sha256":"b8d26ccbd2b16f1d6751516b3797787adbdfc309d2b0ef94ea806ac4b3e59652"},"windows":{"url":"https://downloads.finalcheckaudio.com/plugins/groove/1.0/TPS-The-Play-Series-TPS004-1.0.0-Windows-x64-UNSIGNED.exe","bytes":12977650,"sha256":"8cb3fc59afc18afb5690982f69585d1ee4381c0d62779a75a62a10428b750ebb"}}}</script>
-  <script type="module" src="/plugins/groove/purchase-48b4fef1cb83c7fd.js"></script>
+  <script type="application/json" id="release">{"sku":"TPS004","amount":2000,"files":{"windows":{"url":"https://downloads.finalcheckaudio.com/plugins/groove/1.0/TPS-The-Play-Series-TPS004-1.0.0-Windows-x64-UNSIGNED.exe","bytes":12977650,"sha256":"8cb3fc59afc18afb5690982f69585d1ee4381c0d62779a75a62a10428b750ebb"}}}</script>
+  <script type="module" src="/plugins/groove/purchase-513ade3f6c172f36.js"></script>
 </body>
 </html>
